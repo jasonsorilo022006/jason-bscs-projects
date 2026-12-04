@@ -1,0 +1,416 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+const output = document.getElementById("output");
+
+
+// =============================
+// TOGGLE EXERCISE LIST
+// =============================
+
+const exercise1Btn = document.getElementById("exercise1Btn");
+const exercise1List = document.getElementById("exercise1List");
+
+exercise1Btn.onclick = function () {
+    exercise1List.style.display =
+        exercise1List.style.display === "none" ? "block" : "none";
+};
+
+const exercise2Btn = document.getElementById("exercise2Btn");
+const exercise2List = document.getElementById("exercise2List");
+
+exercise2Btn.onclick = function () {
+    exercise2List.style.display =
+        exercise2List.style.display === "none" ? "block" : "none";
+};
+
+
+// =============================
+// EXERCISE 1
+// =============================
+
+document.getElementById("act1").onclick = function () {
+    alert("Welcome to JavaScript!");
+};
+
+document.getElementById("act2").onclick = function () {
+
+    let name = "Jason";
+    let age = 20;
+    let isStudent = true;
+
+    alert(
+        "Name: " + name + "\n" +
+        "Age: " + age + "\n" +
+        "Is Student: " + isStudent
+    );
+};
+
+document.getElementById("act3").onclick = function () {
+
+    let num1 = 10;
+    let num2 = 5;
+
+    alert(
+        "Sum: " + (num1 + num2) + "\n" +
+        "Difference: " + (num1 - num2) + "\n" +
+        "Product: " + (num1 * num2) + "\n" +
+        "Quotient: " + (num1 / num2)
+    );
+};
+
+document.getElementById("act4").onclick = function () {
+
+    let userName = prompt("Enter your name:");
+    let favoriteNumber = prompt("Enter your favorite number:");
+
+    alert("Hello " + userName + "! Your favorite number is " + favoriteNumber);
+};
+
+document.getElementById("act5").onclick = function () {
+
+    let age = prompt("Enter your age:");
+
+    if (age >= 18) {
+        alert("You are eligible.");
+    } else {
+        alert("You are not eligible.");
+    }
+};
+
+document.getElementById("act6").onclick = function () {
+
+    let result = "";
+
+    for (let i = 1; i <= 10; i++) {
+        result += "For Loop: " + i + "\n";
+    }
+
+    let count = 10;
+
+    while (count >= 1) {
+        result += "While Loop: " + count + "\n";
+        count--;
+    }
+
+    alert(result);
+};
+
+document.getElementById("act7").onclick = function () {
+    alert("Button Clicked! This is Activity 7.");
+};
+
+
+// =============================
+// EXERCISE 2
+// =============================
+
+document.getElementById("ex2act1").onclick = function () {
+
+    const header = document.querySelector(".header");
+    const menubar = document.querySelector(".menubar");
+    const sidemenu = document.querySelector(".sidemenu");
+    const content = document.querySelector(".content");
+    const footer = document.querySelector(".footer");
+
+    const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16);
+
+    header.style.background = randomColor;
+    menubar.style.backgroundColor = randomColor;
+    sidemenu.style.backgroundColor = randomColor;
+    content.style.backgroundColor = randomColor;
+    footer.style.backgroundColor = randomColor;
+
+};
+
+let darkMode = false;
+
+document.getElementById("ex2act2").onclick = function () {
+
+    const header = document.querySelector(".header");
+    const menubar = document.querySelector(".menubar");
+    const sidemenu = document.querySelector(".sidemenu");
+    const content = document.querySelector(".content");
+    const footer = document.querySelector(".footer");
+
+    if (!darkMode) {
+
+        // DARK MODE
+        header.style.background = "#1e1e2f";
+        menubar.style.backgroundColor = "#121212";
+        sidemenu.style.backgroundColor = "#1e1e2f";
+        content.style.backgroundColor = "#2a2a3d";
+        footer.style.backgroundColor = "#121212";
+
+        header.style.color = "white";
+        menubar.style.color = "white";
+        sidemenu.style.color = "white";
+        content.style.color = "white";
+        footer.style.color = "white";
+
+        darkMode = true;
+
+    } else {
+
+        // BACK TO DEFAULT
+        header.style.background = "linear-gradient(90deg, #567cef, #18a571)";
+        menubar.style.backgroundColor = "#2e59d9";
+        sidemenu.style.backgroundColor = "transparent";
+        content.style.backgroundColor = "#2e59d9";
+        footer.style.backgroundColor = "#2e59d9";
+
+        header.style.color = "white";
+        menubar.style.color = "white";
+        sidemenu.style.color = "black";
+        content.style.color = "black";
+        footer.style.color = "white";
+
+        darkMode = false;
+    }
+
+};
+
+// Activity 3 //
+document.getElementById("ex2act3").onclick = function () {
+
+    const newItem = document.createElement("li");
+    newItem.textContent = "New Item Added!";
+
+    document.querySelector(".sidemenu ul").appendChild(newItem);
+
+};
+
+
+// Activity 4 //
+document.getElementById("ex2act4").onclick = function () {
+
+    output.innerHTML = `
+        <p id="removeP">
+        Hi my name is Jason Sorilo, 20 years old from Brgy. Cacaransan Calbayog City.
+        </p>
+
+        <button id="removeBtn">Remove Paragraph</button>
+    `;
+
+    document.getElementById("removeBtn").onclick = function () {
+        document.getElementById("removeP").remove();
+    };
+
+};
+
+
+// Activity 5 //
+document.getElementById("ex2act5").onclick = function () {
+
+    output.innerHTML = `
+        <input type="text" id="textInput" placeholder="Type here...">
+        <p id="counter">Characters: 0</p>
+    `;
+
+    const input = document.getElementById("textInput");
+    const counter = document.getElementById("counter");
+
+    input.addEventListener("input", function () {
+
+        counter.textContent = "Characters: " + input.value.length;
+
+    });
+
+};
+
+
+// Activity 6 //
+document.getElementById("ex2act6").onclick = function () {
+
+    let num1 = parseInt(prompt("Enter first number:"));
+    let num2 = parseInt(prompt("Enter second number:"));
+
+    alert("Sum is: " + (num1 + num2));
+
+};
+
+
+// Activity 7 //
+document.getElementById("ex2act7").onclick = function () {
+
+output.innerHTML = `
+<h2>My Image Gallery</h2>
+
+<img id="myImage" src="images/gallery1.jpg" width="250">
+
+<br><br>
+
+<button id="changeImgBtn">Change Image</button>
+`;
+const images = [
+"images/gallery1.jpg",
+"images/gallery2.jpg",
+"images/gallery3.jpg",
+
+];
+
+let index = 0;
+
+document.getElementById("changeImgBtn").addEventListener("click", function(){
+    
+    index++;
+
+    if(index >= images.length){
+        index = 0;
+    }
+
+    document.getElementById("myImage").src = images[index];
+});
+
+}
+
+
+// Activity 8 //
+document.getElementById("ex2act8").onclick = function () {
+
+    output.innerHTML = `
+        <h2>Mini To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <button id="addTaskBtn">Add Task</button>
+
+        <ul id="taskList"></ul>
+    `;
+
+    const addBtn = document.getElementById("addTaskBtn");
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+
+    addBtn.onclick = function () {
+
+        if (taskInput.value !== "") {
+
+            const li = document.createElement("li");
+
+            li.textContent = taskInput.value;
+
+            const deleteBtn = document.createElement("button");
+
+            deleteBtn.textContent = "❌";
+            deleteBtn.style.marginLeft = "10px";
+
+            deleteBtn.onclick = function () {
+
+                li.remove();
+
+            };
+
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+
+            taskInput.value = "";
+
+        }
+
+    };
+
+};
+
+
+// =============================
+// NAVIGATION MENU
+// =============================
+
+document.getElementById("homeBtn").onclick = function (e) {
+
+    e.preventDefault();
+
+    output.innerHTML = `
+        <h2>Home</h2>
+        <p>📍 Address: Purok 1, Brgy Cacaransan, Calbayog City</p>
+    `;
+};
+
+document.getElementById("aboutBtn").onclick = function (e) {
+
+    e.preventDefault();
+
+    output.innerHTML = `
+        <h2>About</h2>
+        <p><strong>Jason Montejo Sorilo</strong></p>
+        <p>20 years old</p>
+        <p>BSCS 2-A</p>
+        <p>SepakTakraw Player</p>
+    `;
+};
+
+document.getElementById("contactBtn").onclick = function (e) {
+
+    e.preventDefault();
+
+    output.innerHTML = `
+        <h2>Contact</h2>
+        <p>📞 09610837091</p>
+    `;
+};
+
+
+// =============================
+// EXERCISE 4
+// STUDENT GRADE CALCULATOR
+// =============================
+
+document.getElementById("exercise4Btn").onclick = function () {
+
+    output.innerHTML = `
+        <h2>Student Grade Calculator</h2>
+
+        <label>Quiz Average:</label><br>
+        <input type="number" id="quiz"><br><br>
+
+        <label>Exam Score:</label><br>
+        <input type="number" id="exam"><br><br>
+
+        <label>MCO Score:</label><br>
+        <input type="number" id="mco"><br><br>
+
+        <button id="calculateBtn">Calculate</button>
+        <button id="resetBtn">Reset</button>
+
+        <h3 id="finalGrade"></h3>
+        <h3 id="gradeEquivalent"></h3>
+    `;
+
+    document.getElementById("calculateBtn").onclick = function () {
+
+        const quiz = parseFloat(document.getElementById("quiz").value);
+        const exam = parseFloat(document.getElementById("exam").value);
+        const mco = parseFloat(document.getElementById("mco").value);
+
+        const grade = (quiz * 0.20) + (exam * 0.30) + (mco * 0.50);
+
+        let equivalent = "";
+
+        if (grade >= 90) equivalent = "A";
+        else if (grade >= 80) equivalent = "B";
+        else if (grade >= 70) equivalent = "C";
+        else if (grade >= 60) equivalent = "D";
+        else equivalent = "F";
+
+        document.getElementById("finalGrade").textContent =
+            "Final Grade: " + grade.toFixed(2);
+
+        document.getElementById("gradeEquivalent").textContent =
+            "Grade Equivalent: " + equivalent;
+
+    };
+
+    document.getElementById("resetBtn").onclick = function () {
+
+        document.getElementById("quiz").value = "";
+        document.getElementById("exam").value = "";
+        document.getElementById("mco").value = "";
+
+        document.getElementById("finalGrade").textContent = "";
+        document.getElementById("gradeEquivalent").textContent = "";
+
+    };
+
+};
+
+});
